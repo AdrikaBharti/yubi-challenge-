@@ -1,0 +1,13 @@
+bond_id,spread_bps,spread_lo,spread_hi,price,price_lo,price_hi,confidence,reason
+BND00000,245.7,152.2,344.6,99.5,93.65,105.49,OK,
+BND00001,361.6,280.3,441.5,98.85,94.22,103.89,OK,
+BND00002,241.5,157.9,293.5,96.16,92.91,101.72,OK,
+BND00003,156.3,104.8,237.1,104.75,102.57,106.17,OK,
+BND00004,101.0,61.2,170.5,102.31,98.64,104.49,OK,
+BND00005,348.5,268.3,443.3,99.5,96.33,102.3,OK,
+EDGE-unknown-rating,,,,,,,ABSTAIN,unknown rating (cannot extrapolate); missing data
+EDGE-missing-fields,201.0,87.9,291.0,101.3,97.23,106.71,LOW,missing data
+EDGE-1-day,86.4,9.4,152.5,103.98,103.98,103.98,LOW,tenor outside training range
+EDGE-50-years,,,,,,,ABSTAIN,tenor far above training range (cannot extrapolate)
+EDGE-no-tenor,110.2,56.9,149.2,,,,UNPRICEABLE,invalid tenor or coupon
+EDGE-messy-rating,351.4,269.4,438.1,99.91,97.16,102.6,OK,

@@ -1,0 +1,10 @@
+alpha,method,coverage,width,cov_AAA,cov_B,cov_illiquid
+0.05,raw quantile (no calibration),0.894,152.869,0.842,0.86,0.882
+0.05,conformal (global),0.948,181.136,0.954,0.897,0.932
+0.05,conformal + Mondrian,0.954,192.103,0.967,0.975,0.941
+0.1,raw quantile (no calibration),0.835,125.651,0.776,0.797,0.822
+0.1,conformal (global),0.902,147.83,0.914,0.851,0.878
+0.1,conformal + Mondrian,0.908,153.266,0.931,0.917,0.886
+0.2,raw quantile (no calibration),0.723,98.781,0.676,0.703,0.715
+0.2,conformal (global),0.804,115.436,0.83,0.758,0.777
+0.2,conformal + Mondrian,0.809,117.782,0.837,0.776,0.781
