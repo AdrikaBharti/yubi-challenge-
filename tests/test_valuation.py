@@ -1,4 +1,4 @@
-"""Invariants of the full valuation pipeline: honesty, ordering, determinism, robustness."""
+
 from functools import lru_cache
 
 import numpy as np

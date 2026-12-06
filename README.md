@@ -19,10 +19,10 @@ Tests (14 tests, ~5 seconds):
 
 Speed numbers: `python -m src.benchmark`
 
-Setup for local runs: Python 3.12 or newer, then `pip install -r requirements.txt`
+Setup for local runs: Python 3.13 or newer, then `pip install -r requirements.txt`
 (every dependency is pinned to an exact version).
 
-## What happens when you run it
+## What happens when we run it
 
     bonds with known spreads (synthetic market, fixed seed)
         -> features (rating, tenor, sector, size, liquidity)
@@ -33,7 +33,7 @@ Setup for local runs: Python 3.12 or newer, then `pip install -r requirements.tx
 
 Outputs: `results/metrics.csv`, `results/calibration.png`, `results/valuations.csv`.
 
-## Value your own bonds
+## Value our own bonds
 
     python -m src.valuate --input my_bonds.csv --output results/out.csv --alpha 0.1
 

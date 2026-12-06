@@ -1,9 +1,4 @@
-"""Step 2: the simple baseline. Every fancy model must beat this.
 
-Idea: for each rating, take the average spread of training bonds as the guess,
-and the 5th/95th percentile of their spreads as the range.
-Run:  python -m src.baseline
-"""
 import numpy as np
 import pandas as pd
 

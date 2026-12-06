@@ -1,6 +1,4 @@
-"""Step 4: conformal calibration (CQR) - makes the ranges HONEST.
-Run:  python -m src.conformal
-"""
+
 import numpy as np
 import pandas as pd
 
@@ -8,7 +6,7 @@ from src.baseline import split_data
 from src.metrics import coverage, mae, mean_width
 from src.quantile_model import QuantileSpreadModel
 
-MIN_GROUP_SIZE = 30  # a group with fewer calibration bonds is too small to trust
+MIN_GROUP_SIZE = 30  
 
 
 def conformal_correction(scores, alpha):
@@ -16,7 +14,7 @@ def conformal_correction(scores, alpha):
     small 'finite-sample' adjustment (n+1) that gives the mathematical guarantee."""
     n = len(scores)
     level = np.ceil((n + 1) * (1 - alpha)) / n
-    if level > 1:           # too few points to promise anything -> be maximally cautious
+    if level > 1:           
         return np.inf
     return float(np.quantile(scores, level, method="higher"))
 
@@ -30,7 +28,7 @@ class ConformalSpreadModel:
         self.base.fit(train)
         _, lo, hi = self.base.predict(calib)
         y = calib["spread_bps"].to_numpy()
-        scores = np.maximum(lo - y, y - hi)     # how badly each calibration range missed (negative = inside)
+        scores = np.maximum(lo - y, y - hi)     
         self.q_global_ = conformal_correction(scores, self.alpha)
         self.q_group_ = {}
         if self.mondrian:
@@ -41,7 +39,7 @@ class ConformalSpreadModel:
 
     def predict(self, df):
         point, lo, hi = self.base.predict(df)
-        if self.mondrian:  # unseen or tiny group -> fall back to the global correction
+        if self.mondrian:  
             q = np.array([self.q_group_.get(g, self.q_global_) for g in df[self.group_col]])
         else:
             q = np.full(len(df), self.q_global_)

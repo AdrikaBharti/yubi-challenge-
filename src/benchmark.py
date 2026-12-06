@@ -1,4 +1,4 @@
-"""Speed measurements for the SUBMISSION.md. Run:  python -m src.benchmark"""
+
 import platform
 import time
 

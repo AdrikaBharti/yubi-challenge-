@@ -37,7 +37,7 @@ Tested (14 tests, including Hypothesis property tests):
 - Unknown rating or tenor above 1.5× training maximum abstains; missing data widens the range.
 
 ## 6. Empirical Benchmarks & Performance Metrics
-Speed (Windows 11, Python 3.13.2): training + calibration on 5,000 bonds 0.36 s; batch valuation 12,029 bonds/s; single-bond latency p50 6.4 ms, p99 9.8 ms.
+Setup: 5,000 synthetic bonds (seed 42); 60/20/20 train/calibration/test; averages over 10 random splits; LightGBM 300 trees, 15 leaves, learning rate 0.05.
 
 | 90% range | Coverage | Width (bps) |
 |---|---|---|
@@ -46,7 +46,7 @@ Speed (Windows 11, Python 3.13.2): training + calibration on 5,000 bonds 0.36 s;
 | Conformal + Mondrian | 0.908 | 153 |
 
 At 95% and 80% promises, conformal gave 0.948/0.804 (global) and 0.954/0.809 (Mondrian). Rating-bucket baseline (one split): MAE 42.7 bps, width 182 bps, AAA and B coverage 0.86–0.87. Quantile model MAE: 35.5 bps; price MAE about 2 points per 100. Rating B coverage: 0.85 (global) vs 0.92 (Mondrian).
-Speed (`python -m src.benchmark`): [PASTE YOUR NUMBERS: training time, bonds/s, p50/p99 latency, and your machine].
+Speed (`python -m src.benchmark`): Speed (Windows 11, Python 3.13.2): training + calibration on 5,000 bonds 0.36 s; batch valuation 12,029 bonds/s; single-bond latency p50 6.4 ms, p99 9.8 ms.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 - Honest coverage costs width (126 → 148 bps).

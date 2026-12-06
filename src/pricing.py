@@ -1,6 +1,4 @@
-"""Step 6: convert a spread (in bps) into a bond PRICE (per 100 face value).
-Run:  python -m src.pricing
-"""
+
 import math
 
 import numpy as np
@@ -35,10 +33,10 @@ def price_from_spread(coupon_pct, tenor_years, spread_bps, freq=2):
 
     out = np.empty(len(tenor))
     for i in range(len(tenor)):
-        n = max(1, math.ceil(tenor[i] * freq - 1e-9))        # number of payments left
-        times = tenor[i] - np.arange(n)[::-1] / freq          # payment times, last one = maturity
+        n = max(1, math.ceil(tenor[i] * freq - 1e-9))
+        times = tenor[i] - np.arange(n)[::-1] / freq
         cash = np.full(n, coupon_pct[i] / freq)
-        cash[-1] += 100.0                                     # principal comes back at maturity
+        cash[-1] += 100.0
         out[i] = np.sum(cash / (1 + y[i] / freq) ** (freq * times))
     return out
 

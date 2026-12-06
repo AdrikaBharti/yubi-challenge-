@@ -1,4 +1,4 @@
-"""Invariants of the spread -> price conversion."""
+
 import numpy as np
 from hypothesis import given, settings, strategies as st
 

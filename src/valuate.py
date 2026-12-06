@@ -1,11 +1,4 @@
-"""Step 7: the user-facing command. Value ANY list of bonds, safely.
 
-Run the demo:   python -m src.valuate
-Run your data:  python -m src.valuate --input my_bonds.csv --output results/valuations.csv --alpha 0.1
-
-Input needs columns: rating, tenor_years, coupon_pct
-Optional columns:    sector, issue_size_cr, days_since_trade, is_liquid  (missing is OK)
-"""
 import argparse
 import os
 
@@ -19,8 +12,8 @@ from src.pricing import spread_range_to_price_range
 
 RATING_NUM = {r: i for i, r in enumerate(RATINGS)}
 OPTIONAL = ["sector", "issue_size_cr", "days_since_trade", "is_liquid"]
-UNCERTAIN_WIDEN = 0.25   # low-confidence bonds: extend each side by 25% of the range width
-ABSTAIN_TENOR_FACTOR = 1.5  # tenor above 1.5x the longest training tenor -> refuse to price
+UNCERTAIN_WIDEN = 0.25 
+ABSTAIN_TENOR_FACTOR = 1.5 
 
 
 class Valuator:
@@ -29,7 +22,7 @@ class Valuator:
 
     def fit(self, bonds):
         train, calib, _ = split_data(bonds, seed=self.seed)
-        n = len(bonds)                                   # use 75% to train, 25% to calibrate
+        n = len(bonds)
         a = int(0.75 * n)
         shuffled = bonds.sample(frac=1.0, random_state=self.seed).reset_index(drop=True)
         train, calib = shuffled.iloc[:a], shuffled.iloc[a:]
@@ -44,8 +37,8 @@ class Valuator:
             if c not in d.columns:
                 d[c] = np.nan
         d["rating"] = d["rating"].astype(str).str.strip().str.upper()
-        d["rating_num"] = d["rating"].map(RATING_NUM).astype(float)   # unknown rating -> NaN
-        # every numeric column: text/garbage -> NaN, +-infinity -> NaN
+        d["rating_num"] = d["rating"].map(RATING_NUM).astype(float) 
+      
         for c in ["tenor_years", "coupon_pct", "issue_size_cr", "days_since_trade", "is_liquid"]:
             d[c] = pd.to_numeric(d[c], errors="coerce").replace([np.inf, -np.inf], np.nan)
         return d
@@ -61,8 +54,8 @@ class Valuator:
         t_min, t_max = self.tenor_range_
 
         reasons = [[] for _ in range(n)]
-        abstain = np.zeros(n, dtype=bool)     # refuse to price (model cannot extrapolate)
-        uncertain = np.zeros(n, dtype=bool)   # price it, but widen the range and flag LOW
+        abstain = np.zeros(n, dtype=bool)  
+        uncertain = np.zeros(n, dtype=bool)
         for i in range(n):
             if np.isnan(rn[i]):
                 abstain[i] = True
@@ -77,11 +70,9 @@ class Valuator:
                 uncertain[i] = True
                 reasons[i].append("missing data")
 
-        # low-confidence bonds get a WIDER range (never narrower)
         ext = UNCERTAIN_WIDEN * (hi - lo) * uncertain
         lo, hi = lo - ext, hi + ext
 
-        # price only bonds that are valid AND not abstained
         valid = (np.isfinite(ten) & (ten > 0)
                  & d["coupon_pct"].notna().to_numpy() & (d["coupon_pct"].to_numpy() >= 0)
                  & (d["coupon_pct"].to_numpy() <= 100))
@@ -91,7 +82,7 @@ class Valuator:
             p[:, priced] = spread_range_to_price_range(d[priced], lo[priced], hi[priced], point[priced])
 
         spreads = np.vstack([point, lo, hi]).round(1)
-        spreads[:, abstain] = np.nan   # a spread guess we refuse to stand behind is not shown
+        spreads[:, abstain] = np.nan 
 
         confidence = np.where(uncertain, "LOW", "OK").astype(object)
         confidence[abstain] = "ABSTAIN"

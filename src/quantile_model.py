@@ -1,6 +1,4 @@
-"""Step 3: a LightGBM model that predicts a LOW, MIDDLE and HIGH spread.
-Run:  python -m src.quantile_model
-"""
+
 import lightgbm as lgb
 import numpy as np
 import pandas as pd
@@ -17,7 +15,7 @@ class QuantileSpreadModel:
 
     def _make(self, q):
         return lgb.LGBMRegressor(
-            objective="quantile", alpha=q,        # q=0.05 -> "5% of true values fall below my guess"
+            objective="quantile", alpha=q,
             n_estimators=300, learning_rate=0.05, num_leaves=15,
             min_child_samples=20, random_state=self.seed,
             deterministic=True, force_row_wise=True, n_jobs=1, verbose=-1,
@@ -33,7 +31,7 @@ class QuantileSpreadModel:
         X = build_features(df)
         qs = sorted(self.models_)
         raw = np.column_stack([self.models_[q].predict(X) for q in qs])
-        lo, point, hi = np.sort(raw, axis=1).T    # sorting guarantees lo <= point <= hi
+        lo, point, hi = np.sort(raw, axis=1).T
         return point, lo, hi
 
 

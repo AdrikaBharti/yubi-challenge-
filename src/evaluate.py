@@ -1,12 +1,8 @@
-"""Step 5: honest, repeated evaluation + the calibration chart.
-Repeats the whole experiment on many different random splits and averages,
-so the results are not just luck of one split.
-Run:  python -m src.evaluate
-"""
+
 import time
 
 import matplotlib
-matplotlib.use("Agg")  # draw to a file, no window needed
+matplotlib.use("Agg") 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -30,7 +26,7 @@ def run(df):
             y = test["spread_bps"].to_numpy()
             glob = ConformalSpreadModel(alpha, mondrian=False).fit(train, calib)
             mond = ConformalSpreadModel(alpha, mondrian=True).fit(train, calib)
-            _, lo, hi = glob.base.predict(test)              # raw model, before calibration
+            _, lo, hi = glob.base.predict(test)
             outputs = {"raw quantile (no calibration)": (lo, hi),
                        "conformal (global)": glob.predict(test)[1:],
                        "conformal + Mondrian": mond.predict(test)[1:]}
