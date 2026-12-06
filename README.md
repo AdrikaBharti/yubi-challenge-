@@ -13,6 +13,7 @@ With Docker:
     docker build -t yubi-valuation .
     docker run --rm yubi-valuation
 
+Note: the Dockerfile is provided but has not been verified locally. Verified run path: `python -m src.run_all`.
 Tests (14 tests, ~5 seconds):
 
     make test        # or:  python -m pytest -q
