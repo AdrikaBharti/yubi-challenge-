@@ -3,7 +3,7 @@
 **Candidate Name:** Adrika Bharti
 **Institution & Roll Identifier:** VIT-AP University | 23BCE7968
 **GitHub Repository Link:** https://github.com/AdrikaBharti/yubi-challenge-
-**Target Commit Hash:** 91eef8841d0975b718b187cdce225b37af774696
+**Target Commit Hash:** dc45802e61f2a188b1937a6cd5af5ee70f2a7d2f
 
 ## 1. Problem Definition
 Rarely traded bonds have no reliable price. The system outputs a point price plus a range whose confidence is honest: a 90% range should contain the true price about 90% of the time, as narrowly as possible.
