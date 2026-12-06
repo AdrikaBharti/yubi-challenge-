@@ -56,7 +56,11 @@ Speed (`python -m src.benchmark`): Speed (Windows 11, Python 3.13.2): training +
 - At 10× scale, the bottlenecks are the Python per-bond loops (pricing and flagging); remedy: vectorize or compile them, and serve the model behind a batch API.
 
 ## 8. AI Assistance Audit Log
-Tool: Claude (Anthropic) for scaffolding code and explanations; I reviewed every file.
-- **Target leakage:** the AI's data generator computed the coupon from the realised spread, so using it as a feature would have been cheating. Diagnosed by reasoning about how each column was produced; fixed by excluding the coupon from the features.
-- **Unsafe unknown-rating handling:** inspecting output showed a CCC bond priced like a very safe bond (spread 54 bps, price 120), because the model treats missing ratings as the default branch. Fixed with an ABSTAIN rule and a regression test.
-- **Wrong environment assumption:** the AI advised Python 3.11, but the pinned numpy needs 3.12 or newer. Fixed by rebuilding the environment.
+
+I used Claude (Anthropic) during development to get help with initial code structure, explanations, and debugging. However, I reviewed the generated code and tested the outputs before using them in the project. During this process, I identified and fixed the following issues:
+
+- **Target Leakage:** While checking how the data was generated, I noticed that the coupon value was calculated using the actual spread. Including it as a model feature could lead to data leakage and give misleading results. So, I excluded the coupon from the input features.
+
+- **Handling Unknown Ratings:** During output testing, I found that a CCC-rated bond was getting a surprisingly high price of 120 despite having a spread of 54 bps. On investigating, I found that the model was not handling unknown or missing ratings safely. I added an ABSTAIN rule for such cases and included a regression test to prevent the same issue from happening again.
+
+- **Python Environment Compatibility:** Initially, Claude suggested using Python 3.11, but the pinned NumPy version required Python 3.12 or above. I checked the dependency requirements, identified the mismatch, and rebuilt the environment with a compatible Python version.
