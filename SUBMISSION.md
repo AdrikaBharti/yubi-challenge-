@@ -2,7 +2,7 @@
 
 **Candidate Name:** [Adrika Bharti]
 **Institution & Roll Identifier:** [VIT-AP University | 23BCE7968]
-**GitHub Repository Link:** []
+**GitHub Repository Link:** [https://github.com/AdrikaBharti/yubi-challenge-]
 **Target Commit Hash:** [SHA]
 
 ## 1. Problem Definition
